@@ -23,13 +23,13 @@
 /* Colour tokens: light theme first, dark theme redefines the same names */
 :root{
   --paper:#F4F7F9; --ink:#172A3A; --muted:#566673; --line:#D3DCE3;
-  --signal:#0F766E; --artifact:#B4234F; --link:#0B5F8A;
+  --signal:#0F766E; --link:#0B5F8A;
   color-scheme:light dark;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
 @media (prefers-color-scheme:dark){
-  :root{--paper:#0F1B26; --ink:#E6EEF3; --muted:#9DAEBB; --line:#27394A; --signal:#5EC4BC; --artifact:#F0869F; --link:#7CC4EA;}
+  :root{--paper:#0F1B26; --ink:#E6EEF3; --muted:#9DAEBB; --line:#27394A; --signal:#5EC4BC; --link:#7CC4EA;}
 }
 *,*::before,*::after{box-sizing:inherit}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -62,18 +62,6 @@ main{min-width:0;max-width:46rem}
   .side{position:sticky;top:calc(2rem + env(safe-area-inset-top,0px));align-self:start}
   .nav-side{display:block}
 }
-
-/* EEG trace: the artifact segment is drawn in its own colour and sits inside a marked epoch */
-.trace{margin:2.75rem 0 0}
-.trace svg{display:block;width:100%;height:auto}
-.trace figcaption{color:var(--muted);font-size:.9rem;margin-top:.5rem}
-.wave{fill:none;stroke:var(--signal);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.wave.art{stroke:var(--artifact)}
-.epoch{fill:var(--artifact);opacity:.1}
-.draw{stroke-dasharray:1;stroke-dashoffset:0;animation:draw 2.2s ease-out both}
-.draw.art{animation-delay:1.3s}
-@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@media (prefers-reduced-motion:reduce){.draw{animation:none}}
 
 /* Timeline: genuinely sequential, so a year column is appropriate */
 .timeline{list-style:none;margin:0;padding:0}
@@ -119,20 +107,9 @@ main{min-width:0;max-width:46rem}
 </aside>
 
 <main>
-<p class="updated">Last updated November 2026</p>
+<p class="updated">Last updated December 2026</p>
 <p class="lede">I work on keeping EEG signals clean enough to decode in real time, especially on dry-electrode, wearable hardware.</p>
 <p>Biomedical engineer with more than ten years of hands-on work on clinical and laboratory devices, and a master’s degree in nuclear engineering with a thesis on real-time adaptive prediction. Since 2025 my focus is brain–computer interfaces (BCI) and EEG devices.</p>
-
-<figure class="trace">
-  <svg viewBox="0 0 720 140" role="img" aria-labelledby="trace-title">
-    <title id="trace-title">An EEG trace with one short burst of artifact, marked as a rejected epoch.</title>
-    <rect class="epoch" x="300" y="8" width="96" height="124" rx="4"/>
-    <path class="wave draw" pathLength="1" d="M0 70 q10 -16 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"/>
-    <path class="wave art draw" pathLength="1" d="M320 70 l8 -52 l10 96 l8 -78 l10 68 l8 -44 l10 24"/>
-    <path class="wave draw" pathLength="1" d="M394 70 q10 -16 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"/>
-  </svg>
-  <figcaption>The problem I care about: telling a brain rhythm from a blink, a muscle twitch or a loose electrode, fast enough to act on it.</figcaption>
-</figure>
 
 <section aria-labelledby="focus">
   <h2 id="focus">What I work on</h2>
@@ -146,24 +123,39 @@ main{min-width:0;max-width:46rem}
   <h2 id="background">Background</h2>
   <ol class="timeline">
     <li>
-      <span class="when">2023 – now</span>
-      <div><h3>Independent researcher and developer</h3>
-      <p>AI in neuroscience, cognitive science and neurotechnology. Since 2025, brain–computer interfaces and EEG devices.</p></div>
+      <span class="when">Mar 2023 – now</span>
+      <div><h3>Independent Researcher, EEG and Brain–Computer Interfaces</h3>
+      <p>Independent research and development in AI for neuroscience and neurotechnology. Since 2025 focused on EEG-based brain–computer interfaces: artifact handling for dry-electrode wearables, low-latency decoding and compact models, with reproducible MNE-Python and MOABB pipelines.</p></div>
     </li>
     <li>
-      <span class="when">2014</span>
+      <span class="when">Nov 2021 – now</span>
+      <div><h3>Founder, NicPerto</h3>
+      <p>NicPerto (registered in Iran as Afra Nic Perto) is a small engineering company I founded to work on medical technology at the intersection of embedded systems, medical devices and AI. It currently operates at a small scale; my EEG and BCI research is carried out independently. I am open to research collaborations, pilot projects and contract work with neurotech teams and labs.</p></div>
+    </li>
+    <li>
+      <span class="when">2016 – 2021</span>
+      <div><h3>Freelance Medical Systems Engineer</h3>
+      <p>Installation, configuration, troubleshooting, repair and upgrade of clinical and laboratory devices for hospitals, diagnostic laboratories and equipment suppliers, including EEG and ECG machines and fetal monitors, centrifuges, incubators, autoclaves and ovens. Daily work with signal-acquisition equipment and the noise, grounding and interference problems that affect it in real clinical settings.</p></div>
+    </li>
+    <li>
+      <span class="when">2013 – 2016</span>
+      <div><h3>Co-founder and Senior Technical Engineer, ParsiaTeb</h3>
+      <p>Co-founded and ran the technical side of a medical equipment service company: installation, maintenance and repair of medical and laboratory devices, including EEG and ECG machines.</p></div>
+    </li>
+    <li>
+      <span class="when">2011 – 2014</span>
       <div><h3>MSc, Nuclear Engineering (medical radiation)</h3>
       <p>Graduate University of Advanced Technology, Kerman. Thesis: real-time tracking of moving tumours with a neuro-fuzzy system in modern radiotherapy, supervised by Ahmad Esmaili Torshabi. I compared a neural network, a neuro-fuzzy model, and a neuro-fuzzy model whose inputs were chosen by an optimisation algorithm. The last one had lower error and shorter run time.</p></div>
     </li>
     <li>
-      <span class="when">2013 – 2016</span>
-      <div><h3>Co-founder and lead engineer, biomedical engineering company</h3>
-      <p>Engineering work on medical and laboratory equipment.</p></div>
+      <span class="when">2008 – 2010</span>
+      <div><h3>B.Sc., Electrical and Electronics Engineering</h3>
+      <p>Shahab Danesh University. Focus on practical circuit design and embedded systems.</p></div>
     </li>
     <li>
-      <span class="when">10+ years</span>
-      <div><h3>Biomedical equipment engineer</h3>
-      <p>Repair and upgrade of centrifuges, incubators, autoclaves, ovens, EEG and ECG machines and fetal monitors. Training in electronics engineering (associate degree and BSc).</p></div>
+      <span class="when">2005 – 2008</span>
+      <div><h3>Associate degree, Electrical and Electronics Engineering</h3>
+      <p>Technical and Vocational University.</p></div>
     </li>
   </ol>
 </section>
